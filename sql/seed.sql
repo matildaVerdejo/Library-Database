@@ -1,0 +1,126 @@
+-- Library Management System - sample data (15+ rows per table, no NULLs)
+-- All staff accounts use the demo password: library123
+
+PRAGMA foreign_keys = ON;
+
+INSERT INTO Books (BookID, Title, Author, Genre, ISBN, Status) VALUES
+(1,  'To Kill a Mockingbird',               'Harper Lee',           'Fiction',         '9780061120084', 'Available'),
+(2,  '1984',                                'George Orwell',        'Dystopian',       '9780451524935', 'Available'),
+(3,  'Pride and Prejudice',                 'Jane Austen',          'Romance',         '9780141439518', 'Available'),
+(4,  'The Great Gatsby',                    'F. Scott Fitzgerald',  'Fiction',         '9780743273565', 'Available'),
+(5,  'The Hobbit',                          'J.R.R. Tolkien',       'Fantasy',         '9780547928227', 'Available'),
+(6,  'Sapiens',                             'Yuval Noah Harari',    'History',         '9780062316097', 'Available'),
+(7,  'The Catcher in the Rye',              'J.D. Salinger',        'Fiction',         '9780316769488', 'Available'),
+(8,  'Brave New World',                     'Aldous Huxley',        'Dystopian',       '9780060850524', 'Available'),
+(9,  'The Martian',                         'Andy Weir',            'Science Fiction', '9780553418026', 'Available'),
+(10, 'Educated',                            'Tara Westover',        'Memoir',          '9780399590504', 'Available'),
+(11, 'Dune',                                'Frank Herbert',        'Science Fiction', '9780441172719', 'Available'),
+(12, 'The Alchemist',                       'Paulo Coelho',         'Fiction',         '9780062315007', 'Available'),
+(13, 'Becoming',                            'Michelle Obama',       'Memoir',          '9781524763138', 'Available'),
+(14, 'Atomic Habits',                       'James Clear',          'Self-Help',       '9780735211292', 'Checked Out'),
+(15, 'The Road',                            'Cormac McCarthy',      'Fiction',         '9780307387899', 'Checked Out'),
+(16, 'Frankenstein',                        'Mary Shelley',         'Horror',          '9780486282114', 'Checked Out'),
+(17, 'A Brief History of Time',             'Stephen Hawking',      'Science',         '9780553380163', 'Checked Out'),
+(18, 'The Hunger Games',                    'Suzanne Collins',      'Young Adult',     '9780439023528', 'Checked Out'),
+(19, 'Clean Code',                          'Robert C. Martin',     'Technology',      '9780132350884', 'Checked Out'),
+(20, 'Database System Concepts',            'Abraham Silberschatz', 'Technology',      '9780078022159', 'Checked Out');
+
+INSERT INTO Members (MemberID, Name, Email, Phone, JoinDate) VALUES
+(1,  'Ava Thompson',     'ava.thompson@example.com',     '408-555-0101', '2025-01-12'),
+(2,  'Liam Nguyen',      'liam.nguyen@example.com',      '408-555-0102', '2025-02-03'),
+(3,  'Sofia Ramirez',    'sofia.ramirez@example.com',    '408-555-0103', '2025-02-20'),
+(4,  'Noah Patel',       'noah.patel@example.com',       '408-555-0104', '2025-03-15'),
+(5,  'Mia Chen',         'mia.chen@example.com',         '408-555-0105', '2025-04-01'),
+(6,  'Ethan Brooks',     'ethan.brooks@example.com',     '408-555-0106', '2025-04-22'),
+(7,  'Isabella Garcia',  'isabella.garcia@example.com',  '408-555-0107', '2025-05-09'),
+(8,  'Lucas Kim',        'lucas.kim@example.com',        '408-555-0108', '2025-06-14'),
+(9,  'Amelia Johnson',   'amelia.johnson@example.com',   '408-555-0109', '2025-07-02'),
+(10, 'Mason Lee',        'mason.lee@example.com',        '408-555-0110', '2025-08-18'),
+(11, 'Harper Wilson',    'harper.wilson@example.com',    '408-555-0111', '2025-09-05'),
+(12, 'Elijah Martinez',  'elijah.martinez@example.com',  '408-555-0112', '2025-10-27'),
+(13, 'Charlotte Davis',  'charlotte.davis@example.com',  '408-555-0113', '2026-01-08'),
+(14, 'James Anderson',   'james.anderson@example.com',   '408-555-0114', '2026-03-19'),
+(15, 'Emily Hernandez',  'emily.hernandez@example.com',  '408-555-0115', '2026-05-30');
+
+INSERT INTO Staff (StaffID, Name, Username, PasswordHash) VALUES
+(1,  'Grace Morales',   'gmorales',  'pbkdf2:sha256:600000$GFammZ4Bun5mNGYP$fb4387f406a93d274380700a54f13944d26e6008cff5687c9e8153155cb94aaa'),
+(2,  'Daniel Park',     'dpark',     'pbkdf2:sha256:600000$ODP9WrGvHjiLVG7B$3d527ee26ca18a22cdd4d886c4057932303593fc3fa1cc561ee5c6f14fe906d9'),
+(3,  'Olivia Bennett',  'obennett',  'pbkdf2:sha256:600000$6qefiu2bLg6Q08K8$fb598450794ce29f2270b12f7a319ff3f321ffe3b315505e5ae0b9903b87d96c'),
+(4,  'Henry Walsh',     'hwalsh',    'pbkdf2:sha256:600000$5UXLlziglNQpGD2D$a978d632c9747ac617d8a327034e4d42c6f5570a29f917938b3e745409573c5e'),
+(5,  'Chloe Tran',      'ctran',     'pbkdf2:sha256:600000$5y9XlBTn1nqniZea$81da3b0968518286bd61c2f4d34d295117b6b3cf4575fde4ec091f1ca5bf24c8'),
+(6,  'Samuel Ortiz',    'sortiz',    'pbkdf2:sha256:600000$fpQYlcrGOOwULWnF$157c8f24dbb8f383bc1abb2bc34784c7b667bba48842802e748a444166940a65'),
+(7,  'Zoe Fischer',     'zfischer',  'pbkdf2:sha256:600000$IzrpmHL4onSv4u7d$40031b24633f3f5f702a2e5783797971f10f520e69fa2dde30ca7155df116c16'),
+(8,  'Benjamin Cole',   'bcole',     'pbkdf2:sha256:600000$QwmYxVGJ9rptwy9x$9616fc3d49564b8879015f937bba8791698688a996267b5d88c312475d6bda90'),
+(9,  'Lily Huang',      'lhuang',    'pbkdf2:sha256:600000$Ui2xDGqRNdTQmBBK$f977eaeb59fa30848005f55cc042006d5253df98549b14d835b87993aaa58eaf'),
+(10, 'Jack Reynolds',   'jreynolds', 'pbkdf2:sha256:600000$7WScmFjZn0SwUfLp$3bdb897199b4fcc208909c05f1f53ddd0a8e54fa99669ea71e76fd139628cfd4'),
+(11, 'Nora Sullivan',   'nsullivan', 'pbkdf2:sha256:600000$revfwoXEgyNoXcRf$0ef5b2cbcbdc84635be52af0cb391aad458c6ff32b20c3ce6aed99218f787201'),
+(12, 'Owen Price',      'oprice',    'pbkdf2:sha256:600000$LHl6PSZGz9LWMDrD$8a5732bcfcb0244d1ba50fbbd480b19744476d76abd4ac29388640bc78849c49'),
+(13, 'Ella Ward',       'eward',     'pbkdf2:sha256:600000$nsmBOMviDN5RDS5Z$a40da5dafb03c44b90ea011f42766753a05216f169f1e6749facd95c5ce1a5fa'),
+(14, 'Caleb Foster',    'cfoster',   'pbkdf2:sha256:600000$TRM9YlrNMIhiVbhU$e21671d6b593fc3d8d7a871e1fff4bc45401a6a1da7a091e31619b3e0efb3e16'),
+(15, 'Ruby Jenkins',    'rjenkins',  'pbkdf2:sha256:600000$hargjHGGO9ShW1TN$597e196771bc7d59198f1e906fd299ac478711c3e562c412c75ecfdc8cf4ac4c');
+
+-- Records 1-18 have been returned; 19-25 are still checked out (books 14-20).
+INSERT INTO BorrowRecords (RecordID, BookID, MemberID, StaffID, CheckoutDate, DueDate) VALUES
+(1,  1,  1,  1,  '2026-08-01', '2026-08-15'),
+(2,  2,  2,  2,  '2026-08-03', '2026-08-17'),
+(3,  3,  3,  3,  '2026-08-05', '2026-08-19'),
+(4,  4,  4,  4,  '2026-08-10', '2026-08-24'),
+(5,  5,  5,  5,  '2026-08-12', '2026-08-26'),
+(6,  6,  6,  6,  '2026-08-15', '2026-08-29'),
+(7,  7,  7,  7,  '2026-08-20', '2026-09-03'),
+(8,  8,  8,  8,  '2026-09-01', '2026-09-15'),
+(9,  9,  9,  9,  '2026-09-03', '2026-09-17'),
+(10, 10, 10, 10, '2026-09-08', '2026-09-22'),
+(11, 11, 11, 11, '2026-09-10', '2026-09-24'),
+(12, 12, 12, 12, '2026-09-15', '2026-09-29'),
+(13, 13, 13, 13, '2026-09-20', '2026-10-04'),
+(14, 1,  14, 14, '2026-10-01', '2026-10-15'),
+(15, 2,  15, 15, '2026-10-05', '2026-10-19'),
+(16, 3,  1,  1,  '2026-10-10', '2026-10-24'),
+(17, 4,  2,  2,  '2026-10-15', '2026-10-29'),
+(18, 5,  3,  3,  '2026-10-20', '2026-11-03'),
+(19, 14, 4,  4,  '2026-10-25', '2026-11-08'),
+(20, 15, 5,  5,  '2026-11-01', '2026-11-15'),
+(21, 16, 6,  6,  '2026-11-05', '2026-11-19'),
+(22, 17, 7,  1,  '2026-11-20', '2026-12-04'),
+(23, 18, 8,  2,  '2026-11-22', '2026-12-06'),
+(24, 19, 9,  3,  '2026-11-25', '2026-12-09'),
+(25, 20, 10, 4,  '2026-11-28', '2026-12-12');
+
+INSERT INTO Returns (RecordID, ReturnDate) VALUES
+(1,  '2026-08-20'),
+(2,  '2026-08-27'),
+(3,  '2026-08-22'),
+(4,  '2026-09-07'),
+(5,  '2026-08-28'),
+(6,  '2026-09-05'),
+(7,  '2026-09-11'),
+(8,  '2026-09-19'),
+(9,  '2026-09-29'),
+(10, '2026-09-23'),
+(11, '2026-10-10'),
+(12, '2026-10-05'),
+(13, '2026-10-13'),
+(14, '2026-10-26'),
+(15, '2026-10-22'),
+(16, '2026-10-20'),
+(17, '2026-10-28'),
+(18, '2026-11-01');
+
+-- Fine = $0.25 per day late. Records 16-18 were on time, so they have no fine.
+INSERT INTO Fines (RecordID, Amount, Paid) VALUES
+(1,  1.25, 1),
+(2,  2.50, 1),
+(3,  0.75, 1),
+(4,  3.50, 1),
+(5,  0.50, 1),
+(6,  1.75, 1),
+(7,  2.00, 1),
+(8,  1.00, 1),
+(9,  3.00, 1),
+(10, 0.25, 1),
+(11, 4.00, 0),
+(12, 1.50, 0),
+(13, 2.25, 0),
+(14, 2.75, 0),
+(15, 0.75, 0);
