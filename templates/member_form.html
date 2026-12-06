@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if member_id else 'Add' }} member{% endblock %}
+{% block content %}
+<h1>{{ 'Edit member' if member_id else 'Add a member' }}</h1>
+<form class="card form" method="post">
+  <label>Name <input name="Name" value="{{ member.Name if member }}" required></label>
+  <label>Email <input name="Email" type="email" value="{{ member.Email if member }}" required></label>
+  <label>Phone <input name="Phone" value="{{ member.Phone if member }}" required></label>
+  <label>Join date <input name="JoinDate" type="date" value="{{ member.JoinDate if member else today }}" required></label>
+  <div class="row">
+    <button class="btn primary">{{ 'Save changes' if member_id else 'Add member' }}</button>
+    <a class="btn" href="{{ url_for('member_detail', member_id=member_id) if member_id else url_for('member_list') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

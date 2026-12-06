@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Check out{% endblock %}
+{% block content %}
+<h1>Check out a book</h1>
+{% if not books %}
+<p class="muted">Every book is checked out right now.</p>
+{% else %}
+<form class="card form" method="post">
+  <label>Book
+    <select name="BookID" required>
+      <option value="">Choose an available book…</option>
+      {% for b in books %}
+      <option value="{{ b.BookID }}" {{ 'selected' if form.BookID|string == b.BookID|string }}>{{ b.Title }} — {{ b.Author }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Member
+    <select name="MemberID" required>
+      <option value="">Choose a member…</option>
+      {% for m in members %}
+      <option value="{{ m.MemberID }}" {{ 'selected' if form.MemberID|string == m.MemberID|string }}>{{ m.Name }} (#{{ m.MemberID }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Checkout date <input name="CheckoutDate" type="date" value="{{ form.CheckoutDate }}" required></label>
+  <label>Due date <input name="DueDate" type="date" value="{{ form.DueDate }}" required></label>
+  <p class="muted">Processed by {{ current_staff }}. Late returns are fined $0.25 per day.</p>
+  <div class="row">
+    <button class="btn primary">Check out</button>
+    <a class="btn" href="{{ url_for('loan_list') }}">Cancel</a>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

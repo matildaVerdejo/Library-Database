@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Loan #{{ loan.RecordID }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Loan #{{ loan.RecordID }}: {{ loan.Title }}</h1>
+  <form method="post" action="{{ url_for('loan_delete', record_id=loan.RecordID) }}"
+        onsubmit="return confirm('Delete this borrow record? Its return and fine are deleted too.')">
+    <button class="btn danger">Delete record</button>
+  </form>
+</div>
+<dl class="card details">
+  <dt>Book</dt><dd>{{ loan.Title }} (#{{ loan.BookID }})</dd>
+  <dt>Member</dt><dd><a href="{{ url_for('member_detail', member_id=loan.MemberID) }}">{{ loan.MemberName }}</a></dd>
+  <dt>Processed by</dt><dd>{{ loan.StaffName }}</dd>
+  <dt>Checked out</dt><dd>{{ loan.CheckoutDate }}</dd>
+  <dt>Due</dt><dd>{{ loan.DueDate }}</dd>
+  <dt>Returned</dt><dd>{{ loan.ReturnDate or 'Not yet' }}</dd>
+  <dt>Fine</dt><dd>
+    {% if loan.FineAmount %}${{ '%.2f' % loan.FineAmount }} ({{ 'paid' if loan.Paid else 'unpaid' }})
+      <form class="inline" method="post" action="{{ url_for('fine_paid', record_id=loan.RecordID) }}">
+        <input type="hidden" name="paid" value="{{ 0 if loan.Paid else 1 }}">
+        <button class="btn small">{{ 'Mark unpaid' if loan.Paid else 'Mark paid' }}</button>
+      </form>
+    {% else %}None{% endif %}
+  </dd>
+</dl>
+
+{% if not loan.ReturnDate %}
+<div class="two-col">
+  <form class="card form" method="post" action="{{ url_for('loan_return', record_id=loan.RecordID) }}">
+    <h2>Return this book</h2>
+    <label>Return date <input name="ReturnDate" type="date" value="{{ today }}" required></label>
+    {% if fine_preview %}<p class="late">Returning today adds a fine of ${{ '%.2f' % fine_preview }}.</p>{% endif %}
+    <button class="btn primary">Record return</button>
+  </form>
+  <form class="card form" method="post">
+    <h2>Change due date</h2>
+    <label>Due date <input name="DueDate" type="date" value="{{ loan.DueDate }}" required></label>
+    <button class="btn">Save due date</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

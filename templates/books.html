@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Books</h1>
+  <a class="btn primary" href="{{ url_for('book_form') }}">Add book</a>
+</div>
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search title, author, genre or ISBN">
+  <select name="status">
+    <option value="">Any status</option>
+    {% for s in ['Available', 'Checked Out'] %}
+    <option {{ 'selected' if status == s }}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn">Search</button>
+</form>
+<table>
+  <tr><th>ID</th><th>Title</th><th>Author</th><th>Genre</th><th>ISBN</th><th>Status</th><th></th></tr>
+  {% for b in books %}
+  <tr>
+    <td>{{ b.BookID }}</td>
+    <td>{{ b.Title }}</td>
+    <td>{{ b.Author }}</td>
+    <td>{{ b.Genre }}</td>
+    <td class="mono">{{ b.ISBN }}</td>
+    <td><span class="pill {{ 'ok' if b.Status == 'Available' else 'out' }}">{{ b.Status }}</span></td>
+    <td class="actions">
+      {% if b.Status == 'Available' %}
+      <a class="btn small" href="{{ url_for('checkout', book_id=b.BookID) }}">Check out</a>
+      {% endif %}
+      <a class="btn small" href="{{ url_for('book_form', book_id=b.BookID) }}">Edit</a>
+      <form method="post" action="{{ url_for('book_delete', book_id=b.BookID) }}"
+            onsubmit="return confirm('Delete this book?')">
+        <button class="btn small danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">No books match.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

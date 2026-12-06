@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if staff_id else 'Add' }} staff{% endblock %}
+{% block content %}
+<h1>{{ 'Edit staff member' if staff_id else 'Add a staff member' }}</h1>
+<form class="card form" method="post">
+  <label>Name <input name="Name" value="{{ person.Name if person }}" required></label>
+  <label>Username <input name="Username" value="{{ person.Username if person }}" required></label>
+  <label>{{ 'New password (leave blank to keep the current one)' if staff_id else 'Password (8+ characters)' }}
+    <input name="Password" type="password" {{ '' if staff_id else 'required minlength=8' }}>
+  </label>
+  <p class="muted">Passwords are stored as salted hashes, never as plain text.</p>
+  <div class="row">
+    <button class="btn primary">{{ 'Save changes' if staff_id else 'Add staff member' }}</button>
+    <a class="btn" href="{{ url_for('staff_list') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
