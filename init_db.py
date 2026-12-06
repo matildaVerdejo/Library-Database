@@ -1,4 +1,4 @@
-"""Create (or reset) library.db from sql/schema.sql and sql/seed.sql."""
+"""Create (or reset) library.db from sql/create_schema.sql and sql/initialize_data.sql."""
 
 import os
 import sqlite3
@@ -8,7 +8,7 @@ DB_PATH = os.path.join(BASE_DIR, "library.db")
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
-    for name in ("schema.sql", "seed.sql"):
+    for name in ("create_schema.sql", "initialize_data.sql"):
         with open(os.path.join(BASE_DIR, "sql", name), encoding="utf-8") as f:
             conn.executescript(f.read())
     conn.commit()
