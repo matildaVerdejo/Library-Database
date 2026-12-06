@@ -35,11 +35,31 @@ Library-Database/
 
 ## Requirements
 
-(Matilda)
+- Python 3.10 or newer
+- Flask (installed from `requirements.txt`)
+- SQLite ships with Python, so there is no separate database server to install
 
 ## Setup and Run
 
-(Matilda)
+**macOS / Linux**
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python init_db.py
+.venv/bin/python app.py
+```
+
+**Windows**
+```
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python init_db.py
+.venv\Scripts\python app.py
+```
+
+Open http://localhost:5001 and sign in with username `gmorales` and password `library123`. Every sample staff account uses the password `library123`.
+
+Run `init_db.py` again at any time to reset the database to the sample data.
 
 ## Database Connection
 
@@ -62,10 +82,24 @@ Returns and Fines are separate tables so no column is ever NULL: a Returns row e
 
 ## Features
 
-(Matilda)
+| Feature | SQL operations |
+|---|---|
+| Staff sign-in (hashed passwords) | SELECT |
+| Dashboard totals and overdue loans | SELECT with aggregates |
+| Search, add, edit, delete books | SELECT, INSERT, UPDATE, DELETE |
+| Search, add, edit, delete members; view a member's borrowing history | SELECT with JOINs, INSERT, UPDATE, DELETE |
+| Check out a book | INSERT + UPDATE in one transaction |
+| Return a book (adds a fine if late) | INSERT + INSERT + UPDATE in one transaction |
+| Change a due date, delete a loan | UPDATE, DELETE (cascades to return and fine) |
+| Mark fines paid or waive them | UPDATE, DELETE |
+| Manage staff accounts | SELECT, INSERT, UPDATE, DELETE |
+
+Deleting a book or member that has borrowing history is blocked by a foreign key constraint.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | `Database not found` | Run `init_db.py` first. `library.db` is not stored in Git. |
+| `Address already in use` / port 5001 busy | Another copy of the app is running. Stop it with Ctrl+C. |
+| `ModuleNotFoundError: flask` | Use the `.venv` Python shown above, or rerun the pip install step. |
