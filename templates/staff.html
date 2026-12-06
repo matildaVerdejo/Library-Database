@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Staff{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Staff</h1>
+  <a class="btn primary" href="{{ url_for('staff_form') }}">Add staff member</a>
+</div>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Username</th><th>Checkouts processed</th><th></th></tr>
+  {% for s in staff %}
+  <tr>
+    <td>{{ s.StaffID }}</td>
+    <td>{{ s.Name }}</td>
+    <td class="mono">{{ s.Username }}</td>
+    <td>{{ s.Checkouts }}</td>
+    <td class="actions">
+      <a class="btn small" href="{{ url_for('staff_form', staff_id=s.StaffID) }}">Edit</a>
+      <form method="post" action="{{ url_for('staff_delete', staff_id=s.StaffID) }}"
+            onsubmit="return confirm('Delete this staff account?')">
+        <button class="btn small danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

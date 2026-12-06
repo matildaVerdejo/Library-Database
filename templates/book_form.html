@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if book_id else 'Add' }} book{% endblock %}
+{% block content %}
+<h1>{{ 'Edit book' if book_id else 'Add a book' }}</h1>
+<form class="card form" method="post">
+  <label>Title <input name="Title" value="{{ book.Title if book }}" required></label>
+  <label>Author <input name="Author" value="{{ book.Author if book }}" required></label>
+  <label>Genre <input name="Genre" value="{{ book.Genre if book }}" required></label>
+  <label>ISBN <input name="ISBN" value="{{ book.ISBN if book }}" required></label>
+  {% if book_id %}<p class="muted">Status: {{ book.Status }} (changes when the book is checked out or returned)</p>{% endif %}
+  <div class="row">
+    <button class="btn primary">{{ 'Save changes' if book_id else 'Add book' }}</button>
+    <a class="btn" href="{{ url_for('book_list') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

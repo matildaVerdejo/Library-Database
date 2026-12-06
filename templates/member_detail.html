@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ member.Name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ member.Name }}</h1>
+  <div class="row">
+    <a class="btn primary" href="{{ url_for('checkout', member_id=member.MemberID) }}">Check out a book</a>
+    <a class="btn" href="{{ url_for('member_form', member_id=member.MemberID) }}">Edit</a>
+    <form method="post" action="{{ url_for('member_delete', member_id=member.MemberID) }}"
+          onsubmit="return confirm('Delete this member?')">
+      <button class="btn danger">Delete</button>
+    </form>
+  </div>
+</div>
+<dl class="card details">
+  <dt>Member ID</dt><dd>{{ member.MemberID }}</dd>
+  <dt>Email</dt><dd>{{ member.Email }}</dd>
+  <dt>Phone</dt><dd>{{ member.Phone }}</dd>
+  <dt>Joined</dt><dd>{{ member.JoinDate }}</dd>
+</dl>
+
+<h2>Borrowing history</h2>
+<table>
+  <tr><th>Record</th><th>Book</th><th>Checked out</th><th>Due</th><th>Returned</th><th>Fine</th></tr>
+  {% for h in history %}
+  <tr>
+    <td><a href="{{ url_for('loan_detail', record_id=h.RecordID) }}">#{{ h.RecordID }}</a></td>
+    <td>{{ h.Title }}</td>
+    <td>{{ h.CheckoutDate }}</td>
+    <td>{{ h.DueDate }}</td>
+    <td>{% if h.ReturnDate %}{{ h.ReturnDate }}{% elif h.DueDate < today %}<span class="pill out">Overdue</span>{% else %}<span class="pill">Out</span>{% endif %}</td>
+    <td>{% if h.Amount %}${{ '%.2f' % h.Amount }} {{ '(paid)' if h.Paid else '(unpaid)' }}{% else %}—{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">No loans yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Loans{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Loans</h1>
+  <a class="btn primary" href="{{ url_for('checkout') }}">Check out a book</a>
+</div>
+<div class="tabs">
+  {% for key, label in [('active','Checked out'), ('overdue','Overdue'), ('returned','Returned'), ('all','All')] %}
+  <a class="{{ 'active' if view == key }}" href="{{ url_for('loan_list', view=key, q=q) }}">{{ label }}</a>
+  {% endfor %}
+</div>
+<form class="filters" method="get">
+  <input type="hidden" name="view" value="{{ view }}">
+  <input name="q" value="{{ q }}" placeholder="Search book title or member name">
+  <button class="btn">Search</button>
+</form>
+<table>
+  <tr><th>Record</th><th>Book</th><th>Member</th><th>Checked out</th><th>Due</th><th>Status</th><th>Processed by</th><th></th></tr>
+  {% for l in loans %}
+  <tr>
+    <td>#{{ l.RecordID }}</td>
+    <td>{{ l.Title }}</td>
+    <td><a href="{{ url_for('member_detail', member_id=l.MemberID) }}">{{ l.MemberName }}</a></td>
+    <td>{{ l.CheckoutDate }}</td>
+    <td>{{ l.DueDate }}</td>
+    <td>
+      {% if l.ReturnDate %}<span class="pill ok">Returned {{ l.ReturnDate }}</span>
+      {% elif l.DueDate < today %}<span class="pill out">Overdue {{ l.DueDate | days_late }}d</span>
+      {% else %}<span class="pill">Out</span>{% endif %}
+    </td>
+    <td>{{ l.StaffName }}</td>
+    <td><a class="btn small" href="{{ url_for('loan_detail', record_id=l.RecordID) }}">Open</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8" class="muted">No loans here.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

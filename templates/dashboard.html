@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <a class="btn primary" href="{{ url_for('checkout') }}">Check out a book</a>
+</div>
+<div class="stats">
+  <a class="stat" href="{{ url_for('book_list') }}"><b>{{ stats.Books }}</b><span>Books</span></a>
+  <a class="stat" href="{{ url_for('loan_list') }}"><b>{{ stats.CheckedOut }}</b><span>Checked out</span></a>
+  <a class="stat" href="{{ url_for('member_list') }}"><b>{{ stats.Members }}</b><span>Members</span></a>
+  <a class="stat {{ 'warn' if stats.Overdue }}" href="{{ url_for('loan_list', view='overdue') }}"><b>{{ stats.Overdue }}</b><span>Overdue</span></a>
+  <a class="stat" href="{{ url_for('fine_list') }}"><b>${{ '%.2f' % stats.UnpaidFines }}</b><span>Unpaid fines</span></a>
+</div>
+
+<h2>Overdue loans</h2>
+{% if overdue %}
+<table>
+  <tr><th>Book</th><th>Member</th><th>Due</th><th>Days late</th><th></th></tr>
+  {% for l in overdue %}
+  <tr>
+    <td>{{ l.Title }}</td>
+    <td><a href="{{ url_for('member_detail', member_id=l.MemberID) }}">{{ l.MemberName }}</a></td>
+    <td>{{ l.DueDate }}</td>
+    <td class="late">{{ l.DueDate | days_late }}</td>
+    <td><a class="btn small" href="{{ url_for('loan_detail', record_id=l.RecordID) }}">Open</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">Nothing is overdue.</p>
+{% endif %}
+{% endblock %}

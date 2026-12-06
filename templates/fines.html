@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Fines{% endblock %}
+{% block content %}
+<h1>Fines</h1>
+<div class="tabs">
+  {% for key, label in [('unpaid','Unpaid'), ('paid','Paid'), ('all','All')] %}
+  <a class="{{ 'active' if view == key }}" href="{{ url_for('fine_list', view=key) }}">{{ label }}</a>
+  {% endfor %}
+</div>
+<table>
+  <tr><th>Record</th><th>Member</th><th>Book</th><th>Due</th><th>Returned</th><th>Amount</th><th>Status</th><th></th></tr>
+  {% for f in fines %}
+  <tr>
+    <td><a href="{{ url_for('loan_detail', record_id=f.RecordID) }}">#{{ f.RecordID }}</a></td>
+    <td><a href="{{ url_for('member_detail', member_id=f.MemberID) }}">{{ f.MemberName }}</a></td>
+    <td>{{ f.Title }}</td>
+    <td>{{ f.DueDate }}</td>
+    <td>{{ f.ReturnDate }}</td>
+    <td>${{ '%.2f' % f.Amount }}</td>
+    <td><span class="pill {{ 'ok' if f.Paid else 'out' }}">{{ 'Paid' if f.Paid else 'Unpaid' }}</span></td>
+    <td class="actions">
+      <form method="post" action="{{ url_for('fine_paid', record_id=f.RecordID) }}">
+        <input type="hidden" name="paid" value="{{ 0 if f.Paid else 1 }}">
+        <button class="btn small">{{ 'Mark unpaid' if f.Paid else 'Mark paid' }}</button>
+      </form>
+      <form method="post" action="{{ url_for('fine_delete', record_id=f.RecordID) }}"
+            onsubmit="return confirm('Waive this fine? It will be deleted.')">
+        <button class="btn small danger">Waive</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8" class="muted">No fines here.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

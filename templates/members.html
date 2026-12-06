@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Members</h1>
+  <a class="btn primary" href="{{ url_for('member_form') }}">Add member</a>
+</div>
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search name, email or phone">
+  <button class="btn">Search</button>
+</form>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Books out</th><th></th></tr>
+  {% for m in members %}
+  <tr>
+    <td>{{ m.MemberID }}</td>
+    <td><a href="{{ url_for('member_detail', member_id=m.MemberID) }}">{{ m.Name }}</a></td>
+    <td>{{ m.Email }}</td>
+    <td>{{ m.Phone }}</td>
+    <td>{{ m.JoinDate }}</td>
+    <td>{{ m.ActiveLoans }}</td>
+    <td class="actions">
+      <a class="btn small" href="{{ url_for('member_detail', member_id=m.MemberID) }}">View</a>
+      <a class="btn small" href="{{ url_for('member_form', member_id=m.MemberID) }}">Edit</a>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">No members match.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
