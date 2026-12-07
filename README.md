@@ -61,11 +61,17 @@ Open http://localhost:5001 and sign in with username `gmorales` and password `li
 
 Run `init_db.py` again at any time to reset the database to the sample data.
 
+## Configuration
+
+- **Database location:** `library.db` in the project folder. `dao/db.py` and `init_db.py` find it relative to their own location, so no absolute path needs to be set, and the project runs from any folder on any computer.
+- **Permissions:** no special permissions are needed. The project folder only needs to be writable so `init_db.py` can create `library.db`. Scripts are run with `python`, so no file needs execute permission.
+- **Port:** the app runs on port 5001, set in `app.py` (macOS uses port 5000 for AirPlay).
+- **Secret key:** Flask's session key comes from the `SECRET_KEY` environment variable, with a development default if it isn't set.
+- **No database server or login needed:** SQLite is a single file, accessed through Python's built-in `sqlite3` module.
+
 ## Database Connection
 
 `dao/db.py` opens `library.db` in the project folder with Python's `sqlite3` module. Every connection turns on `PRAGMA foreign_keys = ON` so foreign key rules are enforced. All queries use `?` placeholders to prevent SQL injection. Checkout, return and loan deletion each run as a single transaction that is rolled back on error.
-
-Run `init_db.py` to create the database, and again at any time to reset it to the sample data.
 
 ## Schema
 
@@ -93,8 +99,6 @@ Returns and Fines are separate tables so no column is ever NULL: a Returns row e
 | Change a due date, delete a loan | UPDATE, DELETE (cascades to return and fine) |
 | Mark fines paid or waive them | UPDATE, DELETE |
 | Manage staff accounts | SELECT, INSERT, UPDATE, DELETE |
-
-Deleting a book or member that has borrowing history is blocked by a foreign key constraint.
 
 ## Troubleshooting
 

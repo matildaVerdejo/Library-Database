@@ -25,10 +25,12 @@ def list_staff():
 
 
 def get_staff(staff_id):
+    """Return one staff member (without the password hash), or None."""
     return query_one("SELECT StaffID, Name, Username FROM Staff WHERE StaffID = ?", (staff_id,))
 
 
 def add_staff(name, username, password):
+    """Insert a staff member, storing a hash of the password instead of the password itself."""
     return execute(
         "INSERT INTO Staff (Name, Username, PasswordHash) VALUES (?, ?, ?)",
         (name, username, generate_password_hash(password)),
@@ -50,5 +52,5 @@ def update_staff(staff_id, name, username, password=""):
 
 
 def delete_staff(staff_id):
-    # Fails if this staff member processed any checkout (ON DELETE RESTRICT).
+    """Delete a staff member; blocked if they have processed any checkouts."""
     execute("DELETE FROM Staff WHERE StaffID = ?", (staff_id,))
