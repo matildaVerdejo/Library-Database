@@ -37,6 +37,7 @@ def list_loans(view="active", search=""):
 
 
 def get_loan(record_id):
+    """Return one borrow record with its book, member, staff, return and fine details."""
     return query_one(LOAN_SELECT + " WHERE br.RecordID = ?", (record_id,))
 
 
@@ -102,6 +103,7 @@ def return_book(record_id, return_date):
 
 
 def update_due_date(record_id, due_date):
+    """Change the due date of a borrow record."""
     execute("UPDATE BorrowRecords SET DueDate = ? WHERE RecordID = ?", (due_date, record_id))
 
 
@@ -147,6 +149,7 @@ def list_fines(view="unpaid"):
 
 
 def set_fine_paid(record_id, paid):
+    """Mark a fine as paid (1) or unpaid (0)."""
     execute("UPDATE Fines SET Paid = ? WHERE RecordID = ?", (1 if paid else 0, record_id))
 
 

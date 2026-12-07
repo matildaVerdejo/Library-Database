@@ -7,6 +7,7 @@ DB_PATH = os.path.join(BASE_DIR, "library.db")
 
 
 def get_connection():
+    """Open library.db with foreign keys on and rows readable by column name; error if it doesn't exist."""
     if not os.path.exists(DB_PATH):
         raise FileNotFoundError(
             f"Database not found at {DB_PATH}. Run 'python3 init_db.py' first to create it."

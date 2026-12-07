@@ -21,6 +21,7 @@ def list_members(search=""):
 
 
 def get_member(member_id):
+    """Return one member by ID, or None if not found."""
     return query_one("SELECT * FROM Members WHERE MemberID = ?", (member_id,))
 
 
@@ -30,6 +31,7 @@ def all_members():
 
 
 def add_member(name, email, phone, join_date):
+    """Insert a new member and return their new MemberID."""
     return execute(
         "INSERT INTO Members (Name, Email, Phone, JoinDate) VALUES (?, ?, ?, ?)",
         (name, email, phone, join_date),
@@ -37,6 +39,7 @@ def add_member(name, email, phone, join_date):
 
 
 def update_member(member_id, name, email, phone, join_date):
+    """Change a member's name, email, phone and join date."""
     execute(
         "UPDATE Members SET Name = ?, Email = ?, Phone = ?, JoinDate = ? WHERE MemberID = ?",
         (name, email, phone, join_date, member_id),
@@ -44,7 +47,7 @@ def update_member(member_id, name, email, phone, join_date):
 
 
 def delete_member(member_id):
-    # Fails if the member has borrow history (ON DELETE RESTRICT in the schema).
+    """Delete a member; blocked by the foreign key if they have borrow history."""
     execute("DELETE FROM Members WHERE MemberID = ?", (member_id,))
 
 

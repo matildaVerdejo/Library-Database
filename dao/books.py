@@ -15,6 +15,7 @@ def list_books(search="", status=""):
 
 
 def get_book(book_id):
+    """Return one book by its ID, or None if it doesn't exist."""
     return query_one("SELECT * FROM Books WHERE BookID = ?", (book_id,))
 
 
@@ -24,6 +25,7 @@ def available_books():
 
 
 def add_book(title, author, genre, isbn):
+    """Insert a new book (always starts as Available) and return its new BookID."""
     return execute(
         "INSERT INTO Books (Title, Author, Genre, ISBN, Status) VALUES (?, ?, ?, ?, 'Available')",
         (title, author, genre, isbn),
@@ -31,7 +33,7 @@ def add_book(title, author, genre, isbn):
 
 
 def update_book(book_id, title, author, genre, isbn):
-    # Status isn't edited here; it only changes on checkout and return.
+    """Change a book's title, author, genre and ISBN (Status changes only through checkout/return)."""
     execute(
         "UPDATE Books SET Title = ?, Author = ?, Genre = ?, ISBN = ? WHERE BookID = ?",
         (title, author, genre, isbn, book_id),
@@ -39,5 +41,5 @@ def update_book(book_id, title, author, genre, isbn):
 
 
 def delete_book(book_id):
-    # Fails if the book has borrow history, because of ON DELETE RESTRICT in the schema.
+    """Delete a book; the foreign key blocks this if the book has borrow history."""
     execute("DELETE FROM Books WHERE BookID = ?", (book_id,))

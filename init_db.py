@@ -7,6 +7,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "library.db")
 
 def init_db():
+    """Run both SQL scripts to build library.db, then print the row count of each table."""
     conn = sqlite3.connect(DB_PATH)
     for name in ("create_schema.sql", "initialize_data.sql"):
         with open(os.path.join(BASE_DIR, "sql", name), encoding="utf-8") as f:
