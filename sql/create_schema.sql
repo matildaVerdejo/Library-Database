@@ -39,7 +39,8 @@ CREATE TABLE Staff (
 );
 
 -- one row per checkout
--- book, member or staff member appearing in aborrow record cannot be deleted (ON DELETE RESTRICT keeps history intact)
+-- book, member or staff member appearing in aborrow record cannot be deleted 
+-- (ON DELETE RESTRICT keeps history intact)
 CREATE TABLE BorrowRecords (
     RecordID     INTEGER PRIMARY KEY AUTOINCREMENT,
     BookID       INTEGER NOT NULL REFERENCES Books(BookID)     ON DELETE RESTRICT,

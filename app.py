@@ -15,8 +15,10 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
 # helper methods
 
 def login_required(view):
+    """Redirect to the login page unless a staff member is signed in."""
     @wraps(view)
     def wrapped(*args, **kwargs):
+        """Check the session before running the page; send signed-out visitors to login."""
         if "staff_id" not in session:
             return redirect(url_for("login", next=request.path))
         return view(*args, **kwargs)
@@ -33,6 +35,7 @@ def form_fields(*names):
 
 
 def valid_date(value):
+    """Return True if the text is a valid YYYY-MM-DD date."""
     try:
         date.fromisoformat(value)
         return True
@@ -41,6 +44,7 @@ def valid_date(value):
 
 
 def friendly_db_error(err):
+    """Turn a SQLite constraint error into a message staff can understand."""
     msg = str(err)
     if "UNIQUE" in msg:
         return "value already used by another record (must be unique)."
@@ -59,6 +63,7 @@ def days_late(due_date):
 
 @app.context_processor
 def inject_globals():
+    """Make today's date and the signed-in staff name available to every page."""
     return {"today": date.today().isoformat(), "current_staff": session.get("staff_name")}
 
 
@@ -66,6 +71,7 @@ def inject_globals():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    """Check username and password and start a session."""
     if request.method == "POST":
         user = staff.authenticate(request.form.get("username", "").strip(), request.form.get("password", ""))
         if user:
@@ -80,6 +86,7 @@ def login():
 
 @app.route("/logout")
 def logout():
+    """End the session and return to the login page."""
     session.clear()
     return redirect(url_for("login"))
 
@@ -87,6 +94,7 @@ def logout():
 @app.route("/")
 @login_required
 def dashboard():
+    """Show totals and the list of overdue loans."""
     return render_template(
         "dashboard.html",
         stats=loans.dashboard_stats(),
@@ -99,6 +107,7 @@ def dashboard():
 @app.route("/books")
 @login_required
 def book_list():
+    """Search and list books, optionally filtered by status."""
     q, status = request.args.get("q", ""), request.args.get("status", "")
     return render_template("books.html", books=books.list_books(q, status), q=q, status=status)
 
@@ -107,6 +116,7 @@ def book_list():
 @app.route("/books/<int:book_id>/edit", methods=["GET", "POST"])
 @login_required
 def book_form(book_id=None):
+    """Add a new book or edit an existing one."""
     book = books.get_book(book_id) if book_id else None
     if book_id and book is None:
         flash("book not found.", "error")
@@ -132,6 +142,7 @@ def book_form(book_id=None):
 @app.post("/books/<int:book_id>/delete")
 @login_required
 def book_delete(book_id):
+    """Delete a book unless it has borrow history."""
     try:
         books.delete_book(book_id)
         flash("book deleted.", "ok")
@@ -145,6 +156,7 @@ def book_delete(book_id):
 @app.route("/members")
 @login_required
 def member_list():
+    """Search and list library members."""
     q = request.args.get("q", "")
     return render_template("members.html", members=members.list_members(q), q=q)
 
@@ -152,6 +164,7 @@ def member_list():
 @app.route("/members/<int:member_id>")
 @login_required
 def member_detail(member_id):
+    """Show a member's info plus their borrowing history."""
     member = members.get_member(member_id)
     if member is None:
         flash("member not found.", "error")
@@ -163,6 +176,7 @@ def member_detail(member_id):
 @app.route("/members/<int:member_id>/edit", methods=["GET", "POST"])
 @login_required
 def member_form(member_id=None):
+    """Add a new member or edit an existing one."""
     member = members.get_member(member_id) if member_id else None
     if member_id and member is None:
         flash("member not found.", "error")
@@ -190,6 +204,7 @@ def member_form(member_id=None):
 @app.post("/members/<int:member_id>/delete")
 @login_required
 def member_delete(member_id):
+    """Delete a member unless they have borrow records."""
     try:
         members.delete_member(member_id)
         flash("member deleted.", "ok")
@@ -204,6 +219,7 @@ def member_delete(member_id):
 @app.route("/loans")
 @login_required
 def loan_list():
+    """List loans by view (active, overdue, returned, all)."""
     view, q = request.args.get("view", "active"), request.args.get("q", "")
     return render_template("loans.html", loans=loans.list_loans(view, q), view=view, q=q)
 
@@ -211,6 +227,7 @@ def loan_list():
 @app.route("/loans/checkout", methods=["GET", "POST"])
 @login_required
 def checkout():
+    """Check out a book to a member."""
     form = {
         "BookID": request.args.get("book_id", ""),
         "MemberID": request.args.get("member_id", ""),
@@ -239,6 +256,7 @@ def checkout():
 @app.route("/loans/<int:record_id>", methods=["GET", "POST"])
 @login_required
 def loan_detail(record_id):
+    """Show a loan and let staff change its due date."""
     loan = loans.get_loan(record_id)
     if loan is None:
         flash("borrow record not found.", "error")
@@ -258,6 +276,7 @@ def loan_detail(record_id):
 @app.post("/loans/<int:record_id>/return")
 @login_required
 def loan_return(record_id):
+    """Return a book, adding a fine if it is late."""
     return_date = request.form.get("ReturnDate", "").strip() or date.today().isoformat()
     if not valid_date(return_date):
         flash("please enter a valid return date.", "error")
@@ -273,6 +292,7 @@ def loan_return(record_id):
 @app.post("/loans/<int:record_id>/delete")
 @login_required
 def loan_delete(record_id):
+    """Delete a borrow record."""
     try:
         loans.delete_loan(record_id)
         flash("borrow record deleted.", "ok")
@@ -286,6 +306,7 @@ def loan_delete(record_id):
 @app.route("/fines")
 @login_required
 def fine_list():
+    """List fines (unpaid by default)."""
     view = request.args.get("view", "unpaid")
     return render_template("fines.html", fines=loans.list_fines(view), view=view)
 
@@ -293,6 +314,7 @@ def fine_list():
 @app.post("/fines/<int:record_id>/paid")
 @login_required
 def fine_paid(record_id):
+    """Mark a fine paid or unpaid."""
     paid = request.form.get("paid") == "1"
     loans.set_fine_paid(record_id, paid)
     flash("fine marked as paid." if paid else "fine marked as unpaid.", "ok")
@@ -302,6 +324,7 @@ def fine_paid(record_id):
 @app.post("/fines/<int:record_id>/delete")
 @login_required
 def fine_delete(record_id):
+    """Waive (delete) a fine."""
     loans.delete_fine(record_id)
     flash("fine waived (deleted).", "ok")
     return redirect(request.referrer or url_for("fine_list"))
@@ -312,6 +335,7 @@ def fine_delete(record_id):
 @app.route("/staff")
 @login_required
 def staff_list():
+    """List staff members."""
     return render_template("staff.html", staff=staff.list_staff())
 
 
@@ -319,6 +343,7 @@ def staff_list():
 @app.route("/staff/<int:staff_id>/edit", methods=["GET", "POST"])
 @login_required
 def staff_form(staff_id=None):
+    """Add a new staff member or edit an existing one."""
     person = staff.get_staff(staff_id) if staff_id else None
     if staff_id and person is None:
         flash("staff member not found.", "error")
@@ -351,6 +376,7 @@ def staff_form(staff_id=None):
 @app.post("/staff/<int:staff_id>/delete")
 @login_required
 def staff_delete(staff_id):
+    """Delete a staff member (not yourself, and not if they made loans)."""
     if staff_id == session["staff_id"]:
         flash("can't delete your own account while signed in.", "error")
         return redirect(url_for("staff_list"))
